@@ -10,4 +10,5 @@ However, there are the following features we try to support at the same time:
 - Support multiple states and processes within one model
 - Protect state fields being overwritten during the execution of the `save` method
 - There should be only one place/mechanism to bind the state field and `Process`
-- It seems to be a good idea to have a `StateField` which binds the `Process`. However, it will require a mixin to protect the state field being overwritten which ruins the magic and rises a number of bugs if forgotten. 
+- It seems to be a good idea to have a `StateField` which binds the `Process`. However, it will require a mixin to protect the state field being overwritten which ruins the magic and rises a number of bugs if forgotten.
+- Another good idea is to define process the same way, we define objects with Manager, e.g. `process = FulfilmentProcess(state_field=‘state’)`, but in that case, we have to define Process either as a descriptor, or somehow else, and rewrite the Process class, it also affects the testing process of Process classes, as well as requires an extra mixin to keep the state fields read only. 
